@@ -88,8 +88,10 @@ def lambda_handler(event, context, local=False):
             bucket.download_file(event["aws_config"]["scrapers_file"], scrapers_path)
             assert_no_boto(scrapers_path)
             additional_scrapers_module = import_from_path("scrapers", scrapers_path)
+            print('importing scrapers')
         else:
             additional_scrapers_module = None
+            print('no additional scrapers')
 
         if "config_json" in event["aws_config"]:
             config_object = s3.Object(
