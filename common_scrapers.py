@@ -477,6 +477,7 @@ class ClimateTechListPage(JobsPage):
                     driver.execute_script("window.stop();")
                     request_info = message_dict["message"]["params"]["request"]
                     url = request_info["url"]
+                    print("url", url)
                     if "allowMsgpackOfResult" not in url:
                         headers = request_info["headers"]
                         if headers["x-time-zone"] == "undefined":
