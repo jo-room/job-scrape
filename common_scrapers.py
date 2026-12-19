@@ -469,6 +469,7 @@ class ClimateTechListPage(JobsPage):
         networks = []
 
         data = None
+        print("logs", logs)
         for log in logs:
             message = log["message"]
             if "readSharedViewData" in message:
